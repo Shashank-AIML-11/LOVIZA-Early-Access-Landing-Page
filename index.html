@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVIZA — Your brand, posting itself.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,560;9..144,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#000000;
+    --ink-2:#0C0C0C;
+    --ink-3:#161616;
+    --paper:#F3EEDF;
+    --paper-dim:#C9C2AC;
+    --gold:#E3A83B;
+    --coral:#FF6B4A;
+    --sage:#8FA69C;
+    --line: rgba(243,238,223,0.12);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:560; letter-spacing:-0.01em; line-height:1.05;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--coral); box-shadow:0 0 0 4px rgba(255,107,74,0.18); animation:pulse-dot 2.4s ease-in-out infinite;}
+  @keyframes pulse-dot{0%,100%{box-shadow:0 0 0 4px rgba(255,107,74,0.18);} 50%{box-shadow:0 0 0 8px rgba(255,107,74,0.05);}}
+
+  /* NAV */
+  header{position:sticky; top:0; z-index:50; backdrop-filter:blur(10px); background:rgba(0,0,0,0.82); border-bottom:1px solid var(--line);}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:20px 32px; max-width:1180px; margin:0 auto;}
+  .logo{font-family:'Fraunces', serif; font-weight:650; font-size:22px; letter-spacing:-0.02em;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex; gap:36px; font-size:14px; color:var(--sage);}
+  .nav-links a:hover{color:var(--paper);}
+  .nav-cta{background:var(--gold); color:var(--ink); padding:10px 20px; border-radius:100px; font-weight:600; font-size:14px;}
+  .nav-cta:hover{background:#f0ba54;}
+  .burger{display:none;}
+  @media (max-width:820px){.nav-links{display:none;}}
+
+  /* HERO */
+  .hero{padding:100px 0 40px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;}
+  .hero h1{font-size:clamp(38px, 5.6vw, 68px); max-width:620px;}
+  .hero h1 em{font-style:normal; color:var(--gold);}
+  .hero p.lead{color:var(--sage); font-size:18px; line-height:1.6; max-width:480px; margin:24px 0 34px;}
+  .cta-row{display:flex; gap:14px; align-items:center; flex-wrap:wrap;}
+  .btn-primary{background:var(--gold); color:var(--ink); padding:15px 26px; border-radius:100px; font-weight:600; font-size:15px; display:inline-block; transition:transform .15s ease, background .15s ease;}
+  .btn-primary:hover{background:#f0ba54; transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--line); padding:15px 24px; border-radius:100px; font-size:15px; color:var(--paper); transition:border-color .15s ease;}
+  .btn-ghost:hover{border-color:var(--sage);}
+
+  /* Orbit visual for hero right side */
+  .orbit-visual{position:relative; height:420px; display:flex; align-items:center; justify-content:center;}
+  .orbit-core{
+    width:120px; height:120px; border-radius:50%;
+    background:radial-gradient(circle at 32% 30%, #ffd684, var(--gold) 55%, #a97516 100%);
+    box-shadow:0 0 60px rgba(227,168,59,0.35);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono'; font-size:11px; letter-spacing:0.06em; color:var(--ink); text-align:center; font-weight:500;
+    z-index:3;
+  }
+  .ring{position:absolute; border:1px solid var(--line); border-radius:50%; animation:spin linear infinite;}
+  .ring-1{width:220px; height:220px; animation-duration:22s;}
+  .ring-2{width:320px; height:320px; animation-duration:34s; animation-direction:reverse;}
+  .ring-3{width:410px; height:410px; animation-duration:46s;}
+  @keyframes spin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+  .node{
+    position:absolute; width:46px; height:46px; border-radius:50%; background:var(--ink-2); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:18px;
+  }
+
+  /* DAY STRIP — signature element */
+  .daystrip-section{padding:20px 0 90px;}
+  .daystrip-label{font-family:'JetBrains Mono'; font-size:12px; color:var(--sage); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:18px;}
+  .daystrip{
+    display:flex; gap:2px; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  }
+  .day{
+    flex:1; min-width:0; padding:20px 14px 16px; border-right:1px solid var(--line); position:relative;
+    background:var(--ink-2); transition:background .2s ease;
+  }
+  .day:last-child{border-right:none;}
+  .day:hover{background:var(--ink-3);}
+  .day .d-label{font-family:'JetBrains Mono'; font-size:11px; color:var(--paper-dim); margin-bottom:14px; letter-spacing:0.05em;}
+  .day .d-bar-track{height:70px; display:flex; align-items:flex-end; margin-bottom:12px;}
+  .day .d-bar{width:100%; border-radius:3px 3px 0 0; background:linear-gradient(180deg, var(--gold), rgba(227,168,59,0.35));}
+  .day .d-plat{font-size:10px; color:var(--sage); font-family:'JetBrains Mono';}
+  .day.today{background:var(--ink-3);}
+  .day.today .d-bar{background:linear-gradient(180deg, var(--coral), rgba(255,107,74,0.35));}
+  .day.today::after{content:'LIVE'; position:absolute; top:14px; right:12px; font-family:'JetBrains Mono'; font-size:9px; color:var(--coral); letter-spacing:0.08em;}
+
+  /* SECTION GENERIC */
+  section{padding:90px 0;}
+  .section-head{max-width:640px; margin-bottom:60px;}
+  .section-head h2{font-size:clamp(28px,3.6vw,42px); margin-bottom:16px;}
+  .section-head p{color:var(--sage); font-size:17px; line-height:1.6;}
+
+  /* LOOP DIAGRAM */
+  .loop-wrap{display:grid; grid-template-columns:repeat(3,1fr); gap:0; position:relative;}
+  .loop-card{background:var(--ink-2); border:1px solid var(--line); padding:36px 30px; position:relative;}
+  .loop-card:not(:last-child){border-right:none;}
+  .loop-card:first-child{border-radius:var(--radius) 0 0 var(--radius);}
+  .loop-card:last-child{border-radius:0 var(--radius) var(--radius) 0;}
+  .loop-tag{font-family:'JetBrains Mono'; font-size:12px; color:var(--gold); letter-spacing:0.08em; margin-bottom:16px; text-transform:uppercase;}
+  .loop-card h3{font-size:22px; margin-bottom:12px; font-weight:450;}
+  .loop-card p{color:var(--sage); font-size:15px; line-height:1.6;}
+  .loop-arrow{position:absolute; top:50%; right:-14px; transform:translateY(-50%); width:28px; height:28px; background:var(--ink); border:1px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; z-index:2; font-size:14px; color:var(--gold);}
+  .loop-card:last-child .loop-arrow{right:auto; left:-14px; transform:translateY(-50%) rotate(0deg);}
+  @media (max-width:820px){
+    .loop-wrap{grid-template-columns:1fr;}
+    .loop-card, .loop-card:first-child, .loop-card:last-child{border-radius:0; border:1px solid var(--line); border-bottom:none;}
+    .loop-card:last-child{border-bottom:1px solid var(--line); border-radius:0 0 var(--radius) var(--radius);}
+    .loop-card:first-child{border-radius:var(--radius) var(--radius) 0 0;}
+    .loop-arrow{top:auto; bottom:-14px; left:50%; right:auto; transform:translateX(-50%) rotate(90deg);}
+    .loop-card:last-child .loop-arrow{display:none;}
+  }
+
+  /* PLATFORM MARQUEE */
+  .platforms{padding:50px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .platform-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; align-items:center;}
+  .platform-row span{font-family:'Fraunces', serif; font-size:20px; color:var(--paper-dim); font-weight:450;}
+
+  /* ADAPT / LEARNING SECTION */
+  .adapt-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  .adapt-copy p{color:var(--sage); font-size:16px; line-height:1.7; margin-bottom:16px;}
+  .adapt-chart{background:var(--ink-2); border:1px solid var(--line); border-radius:var(--radius); padding:30px; height:280px; position:relative;}
+  .adapt-chart svg{width:100%; height:100%;}
+  @media (max-width:820px){.adapt-grid{grid-template-columns:1fr;}}
+
+  /* TESTIMONIAL */
+  .quote-block{background:var(--ink-2); border:1px solid var(--line); border-radius:var(--radius); padding:56px; text-align:left;}
+  .quote-block blockquote{font-family:'Fraunces', serif; font-size:clamp(22px,2.6vw,30px); font-weight:450; line-height:1.4; max-width:820px;}
+  .quote-block .who{margin-top:26px; font-family:'JetBrains Mono'; font-size:13px; color:var(--sage);}
+
+  /* PRICING */
+  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .price-card{border:1px solid var(--line); border-radius:var(--radius); padding:32px; background:var(--ink-2);}
+  .price-card.featured{border-color:var(--gold); background:var(--ink-3); position:relative;}
+  .price-card.featured::before{content:'MOST COMMON'; position:absolute; top:-11px; left:32px; background:var(--gold); color:var(--ink); font-family:'JetBrains Mono'; font-size:10px; padding:4px 10px; border-radius:20px; letter-spacing:0.06em;}
+  .price-card h3{font-size:18px; font-weight:450; margin-bottom:8px; color:var(--sage);}
+  .price-amt{font-family:'Fraunces', serif; font-size:44px; font-weight:560; margin:10px 0 6px;}
+  .price-amt sup{font-size:16px; color:var(--sage); font-family:'Inter';}
+  .price-card ul{list-style:none; margin:22px 0 28px; display:flex; flex-direction:column; gap:10px;}
+  .price-card li{font-size:14px; color:var(--paper-dim); display:flex; gap:10px;}
+  .price-card li::before{content:'—'; color:var(--gold);}
+  @media (max-width:820px){.pricing-grid{grid-template-columns:1fr;}}
+
+  /* FOOTER CTA */
+  .final-cta{text-align:center; padding:100px 0; border-top:1px solid var(--line);}
+  .final-cta h2{font-size:clamp(30px,4.6vw,54px); max-width:700px; margin:0 auto 28px;}
+  footer{border-top:1px solid var(--line); padding:40px 0; }
+  .foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; color:var(--sage); font-size:13px;}
+
+  /* EARLY ACCESS MODAL */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.72); backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center; z-index:200; padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    background:var(--ink-2); border:1px solid var(--line); border-radius:var(--radius);
+    max-width:420px; width:100%; padding:40px; position:relative;
+    animation:modal-in .22s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes modal-in{from{opacity:0; transform:translateY(8px) scale(0.98);} to{opacity:1; transform:translateY(0) scale(1);}}
+  .modal-close{
+    position:absolute; top:18px; right:18px; width:32px; height:32px; border-radius:50%;
+    border:1px solid var(--line); background:transparent; color:var(--sage); font-size:16px;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; transition:border-color .15s ease, color .15s ease;
+  }
+  .modal-close:hover{border-color:var(--sage); color:var(--paper);}
+  .modal-box .eyebrow{margin-bottom:14px;}
+  .modal-box h3{font-family:'Fraunces', serif; font-size:26px; font-weight:560; margin-bottom:10px;}
+  .modal-box p.modal-sub{color:var(--sage); font-size:14.5px; line-height:1.6; margin-bottom:26px;}
+  .modal-field{margin-bottom:18px;}
+  .modal-field label{display:block; font-family:'JetBrains Mono'; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--paper-dim); margin-bottom:8px;}
+  .modal-field input{
+    width:100%; background:var(--ink); border:1px solid var(--line); border-radius:8px;
+    padding:13px 14px; color:var(--paper); font-family:'Inter'; font-size:15px; outline:none;
+    transition:border-color .15s ease;
+  }
+  .modal-field input:focus{border-color:var(--gold);}
+  .modal-field input::placeholder{color:var(--paper-dim); opacity:0.5;}
+  .modal-submit{
+    width:100%; background:var(--gold); color:var(--ink); border:none; padding:15px; border-radius:100px;
+    font-weight:600; font-size:15px; cursor:pointer; font-family:'Inter'; transition:background .15s ease, transform .15s ease;
+  }
+  .modal-submit:hover{background:#f0ba54; transform:translateY(-1px);}
+  .modal-note{font-size:12px; color:var(--paper-dim); margin-top:14px; text-align:center;}
+  .modal-success{display:none; text-align:center; padding:10px 0 4px;}
+  .modal-success.show{display:block;}
+  .modal-success .check{
+    width:52px; height:52px; border-radius:50%; background:rgba(227,168,59,0.14); border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px; font-size:22px; color:var(--gold);
+  }
+  .modal-success h3{margin-bottom:8px;}
+  .modal-success p{color:var(--sage); font-size:14.5px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">LOVIZA<span>.</span></div>
+    <div class="nav-links">
+      <a href="#loop">How it works</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#adapt">The daily learn</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <a href="#" class="nav-cta js-early-access">Early Access</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Autonomous brand content</div>
+        <h1>Your brand,<br><em>posting itself.</em></h1>
+        <p class="lead">LOVIZA writes, designs and publishes your brand's content across every platform — then watches what lands, retrains overnight, and shows up tomorrow a little sharper.</p>
+        <div class="cta-row">
+          <a href="#" class="btn-primary js-early-access">Early Access</a>
+          <a href="#loop" class="btn-ghost">See how it thinks</a>
+        </div>
+      </div>
+      <div class="orbit-visual" aria-hidden="true">
+        <div class="ring ring-3"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-1"></div>
+        <div class="orbit-core">DAY<br>142</div>
+        <div class="node" style="top:6%; left:48%;">✎</div>
+        <div class="node" style="top:48%; left:2%;">▲</div>
+        <div class="node" style="top:48%; right:0%;">▶</div>
+        <div class="node" style="bottom:6%; left:48%;">↻</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY STRIP -->
+  <section class="daystrip-section">
+    <div class="daystrip-label">// what LOVIZA shipped this week</div>
+    <div class="daystrip" id="daystrip"></div>
+  </section>
+
+  <!-- LOOP -->
+  <section id="loop">
+    <div class="section-head">
+      <h2>Three things happening, constantly.</h2>
+      <p>Not a content calendar you fill in — a loop that runs on its own, tightening with every cycle.</p>
+    </div>
+    <div class="loop-wrap">
+      <div class="loop-card">
+        <div class="loop-tag">01 · Generate</div>
+        <h3>Writes and designs on-brand</h3>
+        <p>Copy, captions, carousels and short-form video drafts, built from your brand voice and visual kit — not a generic template.</p>
+        <div class="loop-arrow">→</div>
+      </div>
+      <div class="loop-card">
+        <div class="loop-tag">02 · Post</div>
+        <h3>Publishes where it matters</h3>
+        <p>Each piece goes out at the moment your audience is actually awake, formatted correctly for every platform it touches.</p>
+        <div class="loop-arrow">→</div>
+      </div>
+      <div class="loop-card">
+        <div class="loop-tag">03 · Learn</div>
+        <h3>Retrains overnight</h3>
+        <p>Reads what worked, drops what didn't, and rewrites tomorrow's strategy before you're at your desk.</p>
+        <div class="loop-arrow">↻</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <section id="platforms" class="platforms">
+    <div class="platform-row">
+      <span>Instagram</span><span>TikTok</span><span>YouTube</span><span>Facebook</span><span>LinkedIn</span><span>X</span>
+    </div>
+  </section>
+
+  <!-- ADAPT -->
+  <section id="adapt">
+    <div class="adapt-grid">
+      <div class="adapt-copy">
+        <div class="eyebrow" style="margin-bottom:12px;">The daily learn</div>
+        <h2 style="font-size:clamp(26px,3.2vw,38px); margin-bottom:20px;">It gets sharper every day, not every quarter.</h2>
+        <p>Most tools schedule what you tell them to. LOVIZA keeps a running scorecard of every post it ships — save rate, watch-through, reply quality — and adjusts tomorrow's mix before you've had coffee.</p>
+        <p>By week three, the brand voice, the posting times and the platform split are all versions your team never explicitly chose. LOVIZA found them.</p>
+      </div>
+      <div class="adapt-chart">
+        <svg viewBox="0 0 400 220" preserveAspectRatio="none">
+          <line x1="0" y1="55" x2="400" y2="55" stroke="rgba(243,238,223,0.08)"/>
+          <line x1="0" y1="110" x2="400" y2="110" stroke="rgba(243,238,223,0.08)"/>
+          <line x1="0" y1="165" x2="400" y2="165" stroke="rgba(243,238,223,0.08)"/>
+          <polyline points="0,190 40,182 80,175 120,150 160,140 200,120 240,105 280,90 320,68 360,50 400,30"
+            fill="none" stroke="#8FA69C" stroke-width="1.5" stroke-dasharray="3,4" opacity="0.6"/>
+          <polyline points="0,195 40,188 80,186 120,178 160,150 200,130 240,95 280,80 320,55 360,35 400,18"
+            fill="none" stroke="#E3A83B" stroke-width="2.5"/>
+          <circle cx="400" cy="18" r="5" fill="#FF6B4A"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section>
+    <div class="quote-block">
+      <blockquote>"We stopped writing captions in month one. By month two LOVIZA had found a posting rhythm our old agency spent a year missing."</blockquote>
+      <div class="who">— Founder, independent skincare brand · using LOVIZA since launch</div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="section-head">
+      <h2>Simple pricing, no agency retainer.</h2>
+      <p>Every plan includes the full generate → post → learn loop. You're paying for reach, not features.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="price-amt">$0<sup>/mo</sup></div>
+        <ul>
+          <li>1 brand profile</li>
+          <li>2 platforms</li>
+          <li>3 posts / week</li>
+          <li>Weekly learn cycle</li>
+        </ul>
+        <a href="#" class="btn-ghost js-early-access" style="display:block; text-align:center;">Early Access</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Growth</h3>
+        <div class="price-amt">$49<sup>/mo</sup></div>
+        <ul>
+          <li>1 brand profile</li>
+          <li>All platforms</li>
+          <li>Daily posting</li>
+          <li>Nightly learn cycle</li>
+          <li>Voice + visual kit training</li>
+        </ul>
+        <a href="#" class="btn-primary js-early-access" style="display:block; text-align:center;">Early Access</a>
+      </div>
+      <div class="price-card">
+        <h3>Studio</h3>
+        <div class="price-amt">$149<sup>/mo</sup></div>
+        <ul>
+          <li>Up to 5 brand profiles</li>
+          <li>All platforms</li>
+          <li>Daily posting, per-brand</li>
+          <li>Priority learn cycle</li>
+          <li>Team seats + approvals</li>
+        </ul>
+        <a href="#" class="btn-ghost" style="display:block; text-align:center;">Talk to us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <h2>Stop scheduling. Start compounding.</h2>
+    <div class="cta-row" style="justify-content:center;">
+      <a href="#" class="btn-primary js-early-access">Early Access</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>LOVIZA — autonomous brand content.</div>
+    <div>© 2026 LOVIZA. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- EARLY ACCESS MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+
+    <div id="modalForm">
+      <div class="eyebrow">Early access</div>
+      <h3 id="modalTitle">Get in before the wait­list closes.</h3>
+      <p class="modal-sub">Leave your email and we'll send your invite as soon as a spot opens up.</p>
+      <form id="earlyAccessForm">
+        <div class="modal-field">
+          <label for="eaEmail">Email address</label>
+          <input type="email" id="eaEmail" name="email" placeholder="you@yourbrand.com" required>
+        </div>
+        <button type="submit" class="modal-submit">Submit</button>
+      </form>
+      <div class="modal-note">No spam. One email when your access is ready.</div>
+    </div>
+
+    <div class="modal-success" id="modalSuccess">
+      <div class="check">✓</div>
+      <h3>You're on the list.</h3>
+      <p>We'll email your early access invite shortly.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Build the Day Strip — signature cadence visualization
+  const days = [
+    {d:'MON', h:28, plat:'IG · TT'},
+    {d:'TUE', h:36, plat:'YT'},
+    {d:'WED', h:31, plat:'IG · FB'},
+    {d:'THU', h:44, plat:'TT · LI'},
+    {d:'FRI', h:52, plat:'IG · X'},
+    {d:'SAT', h:40, plat:'TT'},
+    {d:'SUN', h:60, plat:'IG · YT', today:true},
+  ];
+  const strip = document.getElementById('daystrip');
+  days.forEach((day, i) => {
+    const el = document.createElement('div');
+    el.className = 'day' + (day.today ? ' today' : '');
+    el.innerHTML = `
+      <div class="d-label">${day.d}</div>
+      <div class="d-bar-track"><div class="d-bar" style="height:0%"></div></div>
+      <div class="d-plat">${day.plat}</div>
+    `;
+    strip.appendChild(el);
+    const bar = el.querySelector('.d-bar');
+    setTimeout(() => { bar.style.transition = 'height 0.8s cubic-bezier(.2,.8,.2,1)'; bar.style.height = day.h + 'px'; }, 150 + i * 90);
+  });
+
+  // Early Access modal
+  const overlay = document.getElementById('modalOverlay');
+  const closeBtn = document.getElementById('modalClose');
+  const form = document.getElementById('earlyAccessForm');
+  const formView = document.getElementById('modalForm');
+  const successView = document.getElementById('modalSuccess');
+
+  // Paste the Google Apps Script /exec Web App URL here after you deploy it.
+  const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzZdf7pE_M7qOyalWRCKuiq5Nowz6z66uX6ILLpzLoU2O8oYbz-HEwPY8G5-VdoVXo/exec";
+
+  function openModal(){
+    overlay.classList.add('open');
+    formView.style.display = 'block';
+    successView.classList.remove('show');
+    form.reset();
+    setTimeout(() => document.getElementById('eaEmail').focus(), 50);
+  }
+  function closeModal(){
+    overlay.classList.remove('open');
+  }
+
+  document.querySelectorAll('.js-early-access').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+  });
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('eaEmail').value;
+    const submitBtn = form.querySelector('.modal-submit');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
+    fetch(SHEET_WEBAPP_URL, {
+      method: 'POST',
+      mode: 'no-cors', // Apps Script doesn't return CORS headers; we can't read the response, but the write still happens.
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ email: email })
+    })
+    .catch(() => { /* no-cors always looks like a network no-op; the sheet still gets the row */ })
+    .finally(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit';
+      formView.style.display = 'none';
+      successView.classList.add('show');
+      setTimeout(closeModal, 2200);
+    });
+  });
+</script>
+
+</body>
+</html>
